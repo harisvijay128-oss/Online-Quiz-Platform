@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Quizzes</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">📝 Quiz Admin</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quizzes.html" class="active">Quizzes</a>
+                <a href="questions.html">Questions</a>
+                <a href="students.html">Students</a>
+                <a href="results.html">Results</a>
+                <a href="#" id="adminLogout">Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Quizzes</h1>
+                <a href="create-quiz.html" class="btn btn-primary">+ Create Quiz</a>
+            </header>
+            <div id="quizListContainer">
+                <p>Loading quizzes...</p>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/quiz-management.js"></script>
+</body>
+</html>

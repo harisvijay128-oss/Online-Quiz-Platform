@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard - Online Quiz</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="admin-page">
+
+    <header class="admin-header">
+
+        <div>
+
+            <h1>
+                🧠 Online Quiz Admin
+            </h1>
+
+            <p>
+                User and quiz result management
+            </p>
+
+        </div>
+
+        <button
+            id="adminLogoutBtn"
+            class="logout-btn"
+        >
+            Logout
+        </button>
+
+    </header>
+
+    <main class="admin-content">
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    👥
+                </span>
+
+                <div>
+
+                    <p>Total Users</p>
+
+                    <h2 id="totalUsers">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    📝
+                </span>
+
+                <div>
+
+                    <p>Total Attempts</p>
+
+                    <h2 id="totalAttempts">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    🎓
+                </span>
+
+                <div>
+
+                    <p>School Users</p>
+
+                    <h2 id="schoolUsers">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <span class="stat-icon">
+                    🎓
+                </span>
+
+                <div>
+
+                    <p>College Users</p>
+
+                    <h2 id="collegeUsers">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="admin-panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        All Users & Results
+                    </h2>
+
+                    <p>
+                        View user information and individual quiz attempts.
+                    </p>
+
+                </div>
+
+                <button
+                    id="clearDataBtn"
+                    class="danger-btn"
+                >
+                    Clear All Data
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Qualification</th>
+                        <th>Email</th>
+                        <th>Attempts</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="usersTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div
+                id="noUsers"
+                class="empty-state hidden"
+            >
+
+                <div>📭</div>
+
+                <h3>No quiz users yet</h3>
+
+                <p>
+                    User results will appear here after completing a quiz.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div
+    id="userModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                User Details
+            </h2>
+
+            <button
+                id="closeModal"
+                class="close-btn"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

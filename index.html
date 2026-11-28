@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Platform</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card" style="text-align: center;">
+            <div class="auth-header">
+                <h1>📝 Online Quiz Platform</h1>
+                <p>Test your knowledge or manage quizzes</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
+                <a href="login.html" class="btn btn-primary btn-block">Sign In</a>
+                <a href="register.html" class="btn btn-outline btn-block">Create Student Account</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/local-backend.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Auto-redirect if already logged in
+        checkSession().then(({ user, role }) => {
+            if (user) {
+                if (role === 'admin') {
+                    window.location.href = 'admin/dashboard.html';
+                } else if (role === 'student') {
+                    window.location.href = 'student/dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

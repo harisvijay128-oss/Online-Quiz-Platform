@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Questions</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">📝 Quiz Admin</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="questions.html" class="active">Questions</a>
+                <a href="students.html">Students</a>
+                <a href="results.html">Results</a>
+                <a href="#" id="adminLogout">Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Questions for <span id="quizNameDisplay"></span></h1>
+                <div>
+                    <button id="addQuestionBtn" class="btn btn-primary">+ Add Question</button>
+                    <a href="quizzes.html" class="btn btn-secondary">Back to Quizzes</a>
+                </div>
+            </header>
+            <div id="questionListContainer">
+                <p>Loading questions...</p>
+            </div>
+            <!-- Modal for add/edit question (simple inline form) -->
+            <div id="questionModal" style="display:none;" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2 id="modalTitle">Add Question</h2>
+                    <form id="questionForm">
+                        <input type="hidden" id="questionId" />
+                        <div class="form-group">
+                            <label>Question Text *</label>
+                            <textarea id="questionText" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Option A *</label>
+                            <input type="text" id="optionA" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Option B *</label>
+                            <input type="text" id="optionB" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Option C *</label>
+                            <input type="text" id="optionC" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Option D *</label>
+                            <input type="text" id="optionD" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Correct Answer (A, B, C, D) *</label>
+                            <select id="correctAnswer" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Marks *</label>
+                            <input type="number" id="marks" min="1" value="1" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Question Order (optional)</label>
+                            <input type="number" id="questionOrder" min="0" />
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="saveQuestionBtn">Save Question</button>
+                            <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/question-management.js"></script>
+</body>
+</html>

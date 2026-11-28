@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Quiz</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">📝 Quiz Admin</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="questions.html">Questions</a>
+                <a href="students.html">Students</a>
+                <a href="results.html">Results</a>
+                <a href="#" id="adminLogout">Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Create Quiz</h1>
+            </header>
+            <form id="createQuizForm">
+                <div class="form-group">
+                    <label>Quiz Title *</label>
+                    <input type="text" id="quizTitle" required />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="quizDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Qualification *</label>
+                    <select id="quizQualification" required>
+                        <option value="School">School</option>
+                        <option value="College">College</option>
+                        <option value="Both">Both</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Duration (minutes) *</label>
+                    <input type="number" id="quizDuration" min="1" value="10" required />
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Quiz</button>
+                    <a href="quizzes.html" class="btn btn-secondary">Cancel</a>
+                </div>
+                <div id="createQuizMessage"></div>
+            </form>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/quiz-management.js"></script>
+</body>
+</html>

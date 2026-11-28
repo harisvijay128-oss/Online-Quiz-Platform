@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Take Quiz</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">📝 Quiz Platform</a>
+            <span id="quizTitleNav" class="nav-title"></span>
+            <button id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
+        </div>
+    </header>
+    <main class="container quiz-container">
+        <div id="quizInstructions" class="quiz-instructions">
+            <h2 id="instructionTitle"></h2>
+            <p id="instructionDesc"></p>
+            <p><strong>Questions:</strong> <span id="questionCount"></span></p>
+            <p><strong>Duration:</strong> <span id="durationDisplay"></span> minutes</p>
+            <button id="startQuizBtn" class="btn btn-primary">Start Quiz</button>
+        </div>
+        <div id="quizInterface" style="display:none;">
+            <div class="quiz-header">
+                <div class="progress-info">Question <span id="currentQNum">1</span> / <span id="totalQNum"></span></div>
+                <div class="timer" id="timerDisplay">⏱️ 00:00</div>
+            </div>
+            <div class="question-container">
+                <h3 id="questionText"></h3>
+                <div id="optionsContainer" class="options-list"></div>
+            </div>
+            <div class="quiz-nav">
+                <button id="prevBtn" class="btn btn-secondary">Previous</button>
+                <button id="nextBtn" class="btn btn-secondary">Next</button>
+                <button id="submitQuizBtn" class="btn btn-success" style="display:none;">Submit Quiz</button>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/quiz.js"></script>
+</body>
+</html>

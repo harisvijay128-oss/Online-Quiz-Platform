@@ -1,0 +1,65 @@
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.admin-sidebar {
+    width: 220px;
+    background: #2d3748;
+    color: #cbd5e0;
+    padding: 1.5rem 1rem;
+    flex-shrink: 0;
+}
+.sidebar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #4a5568;
+}
+.sidebar-nav a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    color: #cbd5e0;
+    text-decoration: none;
+    margin-bottom: 0.2rem;
+}
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background: #4a5568;
+    color: #fff;
+}
+.admin-content {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    background: #f7fafc;
+}
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.admin-header h1 {
+    font-size: 1.8rem;
+}
+.admin-tables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-tables {
+        grid-template-columns: 1fr;
+    }
+}

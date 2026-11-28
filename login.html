@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Quiz Platform</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>📝 Quiz Platform</h1>
+                <p>Sign in to your account</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required />
+                </div>
+                <div id="loginError" class="auth-error hidden"></div>
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="register.html">Create Account</a></p>
+                    <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
+                </div>
+            </form>
+            <div id="demoCredentials" class="hidden" style="margin-top: 1.2rem; padding: 0.85rem; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 8px; font-size: 0.85rem; color: #2c5282;">
+                <strong>Local Demo Mode Active</strong><br />
+                Admin: <code>admin@quiz.com</code> / <code>admin123</code><br />
+                Student: <code>student@quiz.com</code> / <code>student123</code>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/local-backend.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            errorEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+
+            try {
+                const { user, role, error } = await signIn(email, password);
+                if (error) throw new Error(error);
+
+                if (role === 'admin') {
+                    window.location.href = 'admin/dashboard.html';
+                } else {
+                    window.location.href = 'student/dashboard.html';
+                }
+            } catch (err) {
+                errorEl.textContent = err.message || 'Invalid email or password.';
+                errorEl.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
+            }
+        });
+
+        document.getElementById('forgotPasswordLink').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                alert('Please enter your email address first.');
+                return;
+            }
+            try {
+                const { error } = await supabase.auth.resetPasswordForEmail(email);
+                if (error) throw error;
+                alert('Password reset link sent to your email.');
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        });
+
+        checkSession().then(({ user, role }) => {
+            if (user) {
+                if (role === 'admin') {
+                    window.location.href = 'admin/dashboard.html';
+                } else {
+                    window.location.href = 'student/dashboard.html';
+                }
+            }
+        });
+
+        isLocalFallbackMode().then((isLocal) => {
+            if (isLocal) {
+                document.getElementById('demoCredentials').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

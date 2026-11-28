@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Quiz - Online Quiz</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <div class="quiz-card">
+
+        <div class="quiz-header">
+
+            <div>
+
+                <h1 id="quizTitle">
+                    Quiz
+                </h1>
+
+                <p id="quizUser"></p>
+
+            </div>
+
+            <div class="question-counter" id="questionCounter">
+                1 / 1
+            </div>
+
+        </div>
+
+        <div class="progress-container">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+        <div class="question-section">
+
+            <div class="question-number" id="questionNumber">
+                Question 1
+            </div>
+
+            <h2 id="questionText">
+                Loading question...
+            </h2>
+
+            <div
+                id="optionsContainer"
+                class="options-container"
+            ></div>
+
+        </div>
+
+        <div class="quiz-controls">
+
+            <button
+                id="previousBtn"
+                class="secondary-btn"
+            >
+                ← Previous
+            </button>
+
+            <button
+                id="nextBtn"
+                class="primary-btn"
+            >
+                Next →
+            </button>
+
+            <button
+                id="submitBtn"
+                class="success-btn hidden"
+            >
+                Submit Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

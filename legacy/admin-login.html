@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Login - Online Quiz</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <div class="main-card admin-login-card">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🔐
+            </div>
+
+            <h1>Admin Login</h1>
+
+            <p>
+                Frontend administrator access
+            </p>
+
+        </div>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+
+                <label for="adminUsername">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="adminUsername"
+                    placeholder="Enter admin username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="adminPassword">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+            </div>
+
+            <div
+                id="adminError"
+                class="error-message"
+            ></div>
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Admin Login
+            </button>
+
+        </form>
+
+        <div class="demo-credentials">
+
+            <strong>Demo Credentials</strong>
+
+            <p>
+                Username: <code>admin</code>
+            </p>
+
+            <p>
+                Password: <code>admin123</code>
+            </p>
+
+        </div>
+
+        <div class="bottom-links">
+
+            <a href="index.html">
+                ← Back to User Quiz
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Student-specific overrides */
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.quiz-instructions {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    margin: 2rem 0;
+}
+.quiz-instructions h2 {
+    margin-bottom: 0.5rem;
+}
+.quiz-instructions p {
+    margin-bottom: 0.5rem;
+}
+#startQuizBtn {
+    margin-top: 1.5rem;
+}
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.progress-info {
+    font-weight: 500;
+}
+.timer {
+    font-weight: 600;
+    color: #e53e3e;
+}
+.question-container {
+    background: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.options-list {
+    margin: 1.2rem 0;
+}
+.options-list label {
+    display: block;
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.options-list label:hover {
+    background: #f7fafc;
+}
+.options-list input[type="radio"] {
+    margin-right: 0.8rem;
+}
+.quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 0.5rem;
+}
+.quiz-nav button {
+    flex: 1;
+}
+.result-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin: 2rem 0;
+}
+.result-card h2 {
+    text-align: center;
+    color: #38a169;
+}
+#resultSummary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+.result-item {
+    text-align: center;
+}
+.result-item .number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+.result-item .label {
+    color: #718096;
+}
+#resultDetails {
+    margin: 1.5rem 0;
+}
+.question-review {
+    padding: 0.8rem;
+    border-bottom: 1px solid #edf2f7;
+}
+.question-review.correct {
+    background: #f0fff4;
+}
+.question-review.wrong {
+    background: #fff5f5;
+}

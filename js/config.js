@@ -1,0 +1,3 @@
+// Replace with your Supabase project details
+const SUPABASE_URL = 'https://ucidxeqetticdqcjuwwb.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjaWR4ZXFldHRpY2RxY2p1d3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1MDE3OTcsImV4cCI6MjEwNDA3Nzc5N30.H6F8L41OklTYit34ug4BP9kg04IhhqbyGCIWkuhiZmY';
