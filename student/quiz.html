@@ -21,28 +21,48 @@
             <p id="instructionDesc"></p>
             <p><strong>Questions:</strong> <span id="questionCount"></span></p>
             <p><strong>Duration:</strong> <span id="durationDisplay"></span> minutes</p>
+            <p class="exam-rules-note">?? <strong>Exam Rules:</strong> Quiz opens in fullscreen. Switching tabs/windows 3 times will automatically submit your quiz.</p>
+            <div id="retakeNotice" class="hidden already-completed-note"></div>
             <button id="startQuizBtn" class="btn btn-primary">Start Quiz</button>
+        </div>
+        <div id="fullscreenWarning" class="fullscreen-warning hidden">
+            <span>?? You exited fullscreen mode. Please return to fullscreen to continue your exam.</span>
+            <button id="reenterFullscreenBtn" class="btn btn-sm btn-primary">Re-enter Fullscreen</button>
         </div>
         <div id="quizInterface" style="display:none;">
             <div class="quiz-header">
                 <div class="progress-info">Question <span id="currentQNum">1</span> / <span id="totalQNum"></span></div>
+                <div class="violation-badge" id="violationBadge">Warnings: 0 / 3</div>
                 <div class="timer" id="timerDisplay">⏱️ 00:00</div>
             </div>
-            <div class="question-container">
+            <div class="quiz-layout">
+                <div class="question-container">
+                <div class="exam-tools"><span class="streak-badge" id="streakBadge">?? Streak: 0</span><button type="button" id="soundToggleBtn" class="btn btn-sm btn-outline">?? Sound: ON</button><button type="button" id="readAloudBtn" class="btn btn-sm btn-outline">??? Read Aloud</button><button type="button" id="checkAnswerBtn" class="btn btn-sm btn-primary hidden">Check Answer</button></div>
                 <h3 id="questionText"></h3>
                 <div id="optionsContainer" class="options-list"></div>
+                <div id="instantFeedbackBox" class="instant-feedback hidden"></div>
+            </div>
+            </div>
+                <aside class="question-palette" id="questionPalette"><h4>Questions</h4><div id="paletteGrid" class="palette-grid"></div><div class="palette-legend"><span><i class="dot answered"></i>Answered</span><span><i class="dot marked"></i>Review</span><span><i class="dot"></i>Pending</span></div></aside>
             </div>
             <div class="quiz-nav">
                 <button id="prevBtn" class="btn btn-secondary">Previous</button>
+                <button id="markReviewBtn" class="btn btn-warning">Mark for Review</button>
                 <button id="nextBtn" class="btn btn-secondary">Next</button>
                 <button id="submitQuizBtn" class="btn btn-success" style="display:none;">Submit Quiz</button>
             </div>
         </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/quiz.js"></script>
 </body>

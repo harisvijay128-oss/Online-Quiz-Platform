@@ -15,8 +15,10 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="quizzes.html">Quizzes</a>
                 <a href="questions.html">Questions</a>
+                <a href="live-host.html">Live Host</a>
                 <a href="students.html">Students</a>
                 <a href="results.html">Results</a>
+                <a href="profile.html">Profile</a>
                 <a href="#" id="adminLogout">Logout</a>
             </nav>
         </aside>
@@ -24,6 +26,16 @@
             <header class="admin-header">
                 <h1>Create Quiz</h1>
             </header>
+            <section class="analytics-section" style="margin-bottom:1.5rem;"><h3>Quick-Start Quiz Templates</h3><div class="filters"><button type="button" class="btn btn-sm btn-outline template-btn" data-template="web">?? Web Dev Basics (3 Qs)</button><button type="button" class="btn btn-sm btn-outline template-btn" data-template="js">? JS Mixed Format (4 Qs)</button><button type="button" class="btn btn-sm btn-outline template-btn" data-template="science">?? General Science (3 Qs)</button></div></section>
+            <section class="analytics-section" style="margin-bottom:1.5rem;">
+                <h3>Smart Text-to-Quiz Generator</h3>
+                <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:0.65rem;">Paste questions in <code>Q: / A) / B) / C) / D) / Answer:</code> format to create a quiz instantly:</p>
+                <textarea id="aiNotesInput" rows="5" style="width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);" placeholder="Q: What does CSS stand for?&#10;A) Cascading Style Sheets&#10;B) Color Style System&#10;C) Creative Style Script&#10;D) Computer Style Sheets&#10;Answer: A"></textarea>
+                <div class="form-actions" style="margin-top:0.75rem;">
+                    <input type="text" id="aiQuizTitle" placeholder="Quiz Title (e.g. CSS Quick Test)" style="max-width:260px;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);" />
+                    <button type="button" id="generateFromTextBtn" class="btn btn-sm btn-primary">Generate Quiz</button>
+                </div>
+            </section>
             <form id="createQuizForm">
                 <div class="form-group">
                     <label>Quiz Title *</label>
@@ -45,6 +57,29 @@
                     <label>Duration (minutes) *</label>
                     <input type="number" id="quizDuration" min="1" value="10" required />
                 </div>
+                <div class="form-group">
+                    <label>Category / Topic (e.g. HTML, JS, DBMS, Math)</label>
+                    <input type="text" id="quizCategory" placeholder="General" />
+                </div>
+                <div class="form-group"><label>Quiz Mode</label><select id="quizMode"><option value="test">Test Mode (Proctored, feedback at end)</option><option value="practice">Practice Mode (Instant feedback + explanation)</option></select></div>
+                <div class="form-group">
+                    <label>Negative Marking per wrong answer (0 to disable)</label>
+                    <input type="number" id="quizNegativeMarks" min="0" step="0.25" value="0" />
+                </div>
+                <div class="form-group">
+                    <label>Start Time (optional — scheduled open)</label>
+                    <input type="datetime-local" id="quizStartTime" />
+                </div>
+                <div class="form-group">
+                    <label>End Time (optional — scheduled close)</label>
+                    <input type="datetime-local" id="quizEndTime" />
+                </div>
+                <div class="form-group">
+                    <label style="display:flex;align-items:center;gap:0.5rem;font-weight:500;">
+                        <input type="checkbox" id="quizAllowRetake" style="width:auto;" />
+                        Allow multiple attempts (students can retake this quiz)
+                    </label>
+                </div>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Create Quiz</button>
                     <a href="quizzes.html" class="btn btn-secondary">Cancel</a>
@@ -53,10 +88,16 @@
             </form>
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
     <script src="../js/quiz-management.js"></script>

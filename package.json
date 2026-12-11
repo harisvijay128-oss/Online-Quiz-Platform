@@ -1,0 +1,7 @@
+{
+  "name": "online-quiz-platform",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/sync-env.js"
+  }
+}

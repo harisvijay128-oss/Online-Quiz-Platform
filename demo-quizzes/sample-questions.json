@@ -1,0 +1,58 @@
+[
+  {
+    "question_type": "mcq",
+    "difficulty": "Easy",
+    "question_text": "Which protocol is used for secure web browsing?",
+    "option_a": "HTTP",
+    "option_b": "HTTPS",
+    "option_c": "FTP",
+    "option_d": "SMTP",
+    "correct_answer": "B",
+    "code_snippet": "",
+    "explanation": "HTTPS encrypts HTTP traffic using TLS/SSL.",
+    "marks": 1,
+    "question_order": 1
+  },
+  {
+    "question_type": "true_false",
+    "difficulty": "Easy",
+    "question_text": "JSON supports comments by default.",
+    "option_a": "True",
+    "option_b": "False",
+    "option_c": "",
+    "option_d": "",
+    "correct_answer": "B",
+    "code_snippet": "",
+    "explanation": "Standard JSON does not allow comments.",
+    "marks": 1,
+    "question_order": 2
+  },
+  {
+    "question_type": "multi_select",
+    "difficulty": "Medium",
+    "question_text": "Select ALL frontend technologies.",
+    "option_a": "HTML",
+    "option_b": "CSS",
+    "option_c": "PostgreSQL",
+    "option_d": "JavaScript",
+    "correct_answer": "A,B,D",
+    "code_snippet": "",
+    "explanation": "PostgreSQL is a backend relational database.",
+    "marks": 2,
+    "question_order": 3
+  },
+  {
+    "question_type": "short_answer",
+    "difficulty": "Medium",
+    "question_text": "Which JavaScript keyword declares a constant variable?",
+    "option_a": "",
+    "option_b": "",
+    "option_c": "",
+    "option_d": "",
+    "correct_answer": "const",
+    "code_snippet": "",
+    "explanation": "const declares a block-scoped constant binding.",
+    "marks": 2,
+    "question_order": 4
+  }
+]

@@ -15,8 +15,10 @@
                 <a href="dashboard.html" class="active">Dashboard</a>
                 <a href="quizzes.html">Quizzes</a>
                 <a href="questions.html">Questions</a>
+                <a href="live-host.html">Live Host</a>
                 <a href="students.html">Students</a>
                 <a href="results.html">Results</a>
+                <a href="profile.html">Profile</a>
                 <a href="#" id="adminLogout">Logout</a>
             </nav>
         </aside>
@@ -33,16 +35,23 @@
                 <div class="stat-card"><h3>Total Attempts</h3><p id="statAttempts">-</p></div>
                 <div class="stat-card"><h3>Average Score</h3><p id="statAvgScore">-</p></div>
             </div>
+            <section class="analytics-section"><h3>Quiz Analytics (Pass/Fail, Avg / High / Low)</h3><div id="quizAnalyticsContainer"><p>Loading analytics...</p></div></section>
             <div class="admin-tables">
                 <section><h3>Recent Quizzes</h3><div id="recentQuizzes"></div></section>
                 <section><h3>Recent Attempts</h3><div id="recentAttempts"></div></section>
             </div>
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
     <script src="../js/quiz-management.js"></script>

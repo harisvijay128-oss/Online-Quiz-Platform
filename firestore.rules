@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isStaff() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Profiles: users manage their own profile (cannot change role after signup); Staff can read all
+    match /profiles/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isStaff());
+      allow create: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.role in ['student', 'admin'];
+      allow update: if isSignedIn() && request.auth.uid == userId &&
+        request.resource.data.role == resource.data.role;
+      allow delete: if isStaff();
+    }
+
+    // Quizzes: students read published quizzes; only Staff can create/update/delete
+    match /quizzes/{quizId} {
+      allow read: if isSignedIn() && (resource.data.is_published == true || isStaff());
+      allow create, update, delete: if isStaff();
+    }
+
+    // Questions: students read questions of published quizzes; only Staff can create/update/delete
+    match /questions/{questionId} {
+      allow read: if isSignedIn() && (
+        isStaff() ||
+        get(/databases/$(database)/documents/quizzes/$(resource.data.quiz_id)).data.is_published == true
+      );
+      allow create, update, delete: if isStaff();
+    }
+
+    // Quiz attempts: students read/create/update only their own; Staff can read all
+    match /quiz_attempts/{attemptId} {
+      allow read: if isSignedIn() && (resource.data.student_id == request.auth.uid || isStaff());
+      allow create: if isSignedIn() && request.resource.data.student_id == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.student_id == request.auth.uid;
+      allow delete: if isStaff();
+    }
+
+    // Attempt answers: students read/create only their own attempt's answers; Staff can read all
+    match /attempt_answers/{answerId} {
+      allow read: if isSignedIn() && (
+        isStaff() ||
+        get(/databases/$(database)/documents/quiz_attempts/$(resource.data.attempt_id)).data.student_id == request.auth.uid
+      );
+      allow create: if isSignedIn() &&
+        get(/databases/$(database)/documents/quiz_attempts/$(request.resource.data.attempt_id)).data.student_id == request.auth.uid;
+      allow update, delete: if isStaff();
+    }
+  }
+}

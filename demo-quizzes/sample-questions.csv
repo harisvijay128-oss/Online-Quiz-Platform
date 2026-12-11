@@ -1,0 +1,6 @@
+question_type,difficulty,question_text,option_a,option_b,option_c,option_d,correct_answer,code_snippet,explanation,marks,question_order
+mcq,Easy,"Which HTML tag is used for the largest heading?",<h1>,<h6>,<head>,<title>,A,,"<h1> defines the most important heading.",1,1
+true_false,Easy,"CSS stands for Cascading Style Sheets.",True,False,,,A,,"CSS is used to style and layout web pages.",1,2
+multi_select,Medium,"Select ALL valid HTTP methods.",GET,PUSH,POST,DELETE,"A,C,D",,"GET, POST, and DELETE are standard HTTP methods.",2,3
+short_answer,Medium,"What JavaScript method converts an object to a JSON string?",,,,,JSON.stringify,,"JSON.stringify(obj) serializes a JavaScript object into a JSON string.",2,4
+mcq,Hard,"What does the following code print?",1,2,3,4,C,"const arr = [10, 20, 30]; console.log(arr.length);","The array has 3 elements.",2,5

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/student.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-brand">📝 Quiz Platform</a>
+            <nav>
+                <span id="studentName" class="nav-user"></span>
+                <a href="dashboard.html" class="btn btn-sm btn-secondary" style="margin-right:0.4rem;">Dashboard</a>
+                <button id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
+            </nav>
+        </div>
+    </header>
+    <main class="container" style="max-width:680px;">
+        <div class="result-card" style="text-align:left;">
+            <h2 style="text-align:left;margin-bottom:1.25rem;">My Profile</h2>
+            <form id="profileForm">
+                <div class="form-group"><label>Full Name *</label><input type="text" id="profName" required /></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                    <div class="form-group"><label>Roll No</label><input type="text" id="profRollNo" /></div>
+                    <div class="form-group"><label>Age *</label><input type="number" id="profAge" min="5" max="120" required /></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                    <div class="form-group"><label>Email (read-only)</label><input type="email" id="profEmail" readonly /></div>
+                    <div class="form-group"><label>Role (read-only)</label><input type="text" id="profRole" readonly /></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                    <div class="form-group"><label>Phone No</label><input type="tel" id="profPhone" /></div>
+                    <div class="form-group"><label>School / College</label><select id="profQualification"><option value="School">School</option><option value="College">College</option></select></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                    <div class="form-group"><label>Course / Class</label><input type="text" id="profCourse" /></div>
+                    <div class="form-group"><label>City</label><input type="text" id="profCity" /></div>
+                </div>
+                <div class="form-group"><label>School / College Name</label><input type="text" id="profInstitution" /></div>
+                <div class="form-actions">
+                    <button type="submit" id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
+                    <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/profile.js"></script>
+</body>
+</html>

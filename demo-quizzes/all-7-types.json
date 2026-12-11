@@ -1,0 +1,77 @@
+[
+  {
+    "question_type": "mcq",
+    "difficulty": "Easy",
+    "question_text": "Choose the correct HTTP status code for Not Found.",
+    "option_a": "200",
+    "option_b": "301",
+    "option_c": "404",
+    "option_d": "500",
+    "correct_answer": "C",
+    "explanation": "404 means the requested resource was not found.",
+    "marks": 1,
+    "question_order": 1
+  },
+  {
+    "question_type": "true_false",
+    "difficulty": "Easy",
+    "question_text": "HTML is a programming language.",
+    "option_a": "True",
+    "option_b": "False",
+    "correct_answer": "B",
+    "explanation": "HTML is a markup language, not a programming language.",
+    "marks": 1,
+    "question_order": 2
+  },
+  {
+    "question_type": "multi_select",
+    "difficulty": "Medium",
+    "question_text": "Select ALL primary colors of light (RGB).",
+    "option_a": "Red",
+    "option_b": "Green",
+    "option_c": "Yellow",
+    "option_d": "Blue",
+    "correct_answer": "A,B,D",
+    "explanation": "Additive primary colors of light are Red, Green, and Blue.",
+    "marks": 2,
+    "question_order": 3
+  },
+  {
+    "question_type": "fill_blank",
+    "difficulty": "Easy",
+    "question_text": "The capital city of India is ___.",
+    "correct_answer": "New Delhi",
+    "explanation": "New Delhi is the capital of India.",
+    "marks": 1,
+    "question_order": 4
+  },
+  {
+    "question_type": "short_answer",
+    "difficulty": "Medium",
+    "question_text": "Answer in one sentence: What is CSS used for?",
+    "correct_answer": "style",
+    "explanation": "CSS is used to style and layout web pages.",
+    "marks": 2,
+    "question_order": 5
+  },
+  {
+    "question_type": "math",
+    "difficulty": "Easy",
+    "question_text": "Math Sum: Solve 15 × 4 + 10 = ?",
+    "correct_answer": "70",
+    "explanation": "15 × 4 = 60, and 60 + 10 = 70.",
+    "marks": 2,
+    "question_order": 6
+  },
+  {
+    "question_type": "coding",
+    "difficulty": "Medium",
+    "code_language": "JavaScript",
+    "code_snippet": "// Print \"Hello World\" to the browser console",
+    "question_text": "Write a JavaScript statement that prints Hello World to the console.",
+    "correct_answer": "console.log",
+    "explanation": "console.log(\"Hello World\"); prints output to the console.",
+    "marks": 3,
+    "question_order": 7
+  }
+]

@@ -13,17 +13,28 @@
             <a href="#" class="nav-brand">📝 Quiz Platform</a>
             <nav>
                 <span id="studentName" class="nav-user"></span>
+                <a href="profile.html" class="btn btn-sm btn-secondary" style="margin-right:0.5rem;">My Profile</a>
                 <button id="logoutBtn" class="btn btn-sm btn-outline">Logout</button>
             </nav>
         </div>
     </header>
     <main class="container">
         <h2>Welcome, <span id="welcomeName"></span>!</h2>
+        <div class="stats-grid" id="studentStatsGrid">
+            <div class="stat-card"><h3>Quizzes Taken</h3><p id="statTaken">-</p></div>
+            <div class="stat-card"><h3>Average Score</h3><p id="statAvg">-</p></div>
+            <div class="stat-card"><h3>Best Score</h3><p id="statBest">-</p></div>
+            <div class="stat-card"><h3>Pass Rate</h3><p id="statPassRate">-</p></div>
+        </div>
+        <div id="badgesSection" class="badges-bar"></div>
+        <div class="filters" style="margin:1rem 0;"><input type="text" id="quizCodeInput" placeholder="Enter 6-digit Quiz Code (e.g. AB12CD)" maxlength="6" style="max-width:260px;text-transform:uppercase;" /><button id="joinCodeBtn" class="btn btn-sm btn-primary">Join Quiz</button></div>
         <div class="tab-bar">
             <button class="tab-btn active" data-tab="available">Available Quizzes</button>
             <button class="tab-btn" data-tab="results">My Results</button>
         </div>
         <section id="availableTab" class="tab-content active">
+            <div class="filters" style="margin-bottom:1rem;"><input type="text" id="searchQuizInput" placeholder="Search quizzes..." style="max-width:340px;width:100%;" />
+                <select id="filterCategory" class="filter-select"><option value="">All Topics</option></select></div>
             <div id="quizList" class="quiz-grid">
                 <p>Loading quizzes...</p>
             </div>
@@ -33,11 +44,18 @@
                 <p>Loading your results...</p>
             </div>
         </section>
+    <div id="editProfileModal" style="display:none;" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Edit Profile</h2><form id="editProfileForm"><div class="form-group"><label>Full Name</label><input type="text" id="profileName" required /></div><div class="form-group"><label>Age</label><input type="number" id="profileAge" min="5" max="120" required /></div><div class="form-group"><label>Qualification</label><select id="profileQualification" required><option value="School">School</option><option value="College">College</option></select></div><div class="form-actions"><button type="submit" class="btn btn-primary">Save Profile</button><button type="button" class="btn btn-secondary close-modal">Cancel</button></div></form></div></div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/student.js"></script>
 </body>

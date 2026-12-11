@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Host Mode</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <style>
+        .pin-banner {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+        }
+        .pin-code {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+        }
+        .live-q-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .live-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+        .live-opt {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            font-weight: 600;
+        }
+        @media (max-width: 640px) { .live-options { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">📝 Quiz Admin</div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="questions.html">Questions</a>
+                <a href="live-host.html" class="active">Live Host</a>
+                <a href="students.html">Students</a>
+                <a href="results.html">Results</a>
+                <a href="profile.html">Profile</a>
+                <a href="#" id="adminLogout">Logout</a>
+            </nav>
+        </aside>
+        <main class="admin-content">
+            <header class="admin-header">
+                <h1>Live Host Mode</h1>
+                <div class="filters">
+                    <select id="liveQuizSelect" class="filter-select"><option value="">Select Quiz...</option></select>
+                    <button id="startLiveBtn" class="btn btn-primary">Start Live Session</button>
+                </div>
+            </header>
+
+            <div id="liveStage" class="hidden">
+                <div class="pin-banner">
+                    <div style="font-size:0.85rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;">Join with Quiz Code</div>
+                    <div class="pin-code" id="livePinCode">------</div>
+                </div>
+
+                <div class="live-q-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                        <span id="liveQProgress" style="font-weight:600;color:var(--accent);">Question 1 / 1</span>
+                        <div class="filters">
+                            <button id="livePrevBtn" class="btn btn-sm btn-secondary">Previous</button>
+                            <button id="liveNextBtn" class="btn btn-sm btn-primary">Next Question</button>
+                            <button id="refreshLiveBoardBtn" class="btn btn-sm btn-outline">Refresh Board</button>
+                        </div>
+                    </div>
+                    <h2 id="liveQText"></h2>
+                    <div id="liveQOptions" class="live-options"></div>
+                </div>
+
+                <section class="analytics-section">
+                    <h3>Live Leaderboard (Completed Attempts)</h3>
+                    <div id="liveLeaderboard"><p>Waiting for participants...</p></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/local-backend.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        let liveQuiz = null;
+        let liveQuestions = [];
+        let liveIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const session = await requireAdmin();
+            if (!session) return;
+
+            const select = document.getElementById('liveQuizSelect');
+            const { data: quizzes } = await dbClient.from('quizzes').select('*').order('created_at', { ascending: false });
+            (quizzes || []).forEach(q => {
+                const opt = document.createElement('option');
+                opt.value = q.id;
+                opt.textContent = `${q.title} (${q.quiz_code || 'No Code'})`;
+                opt.dataset.quiz = JSON.stringify(q);
+                select.appendChild(opt);
+            });
+
+            document.getElementById('startLiveBtn').addEventListener('click', startLiveSession);
+            document.getElementById('livePrevBtn').addEventListener('click', () => { if (liveIndex > 0) { liveIndex--; renderLiveQuestion(); } });
+            document.getElementById('liveNextBtn').addEventListener('click', () => { if (liveIndex < liveQuestions.length - 1) { liveIndex++; renderLiveQuestion(); } });
+            document.getElementById('refreshLiveBoardBtn').addEventListener('click', loadLiveLeaderboard);
+        });
+
+        async function startLiveSession() {
+            const select = document.getElementById('liveQuizSelect');
+            const quizId = select.value;
+            if (!quizId) {
+                showToast('Please select a quiz first.', 'warning');
+                return;
+            }
+            const opt = select.options[select.selectedIndex];
+            liveQuiz = JSON.parse(opt.dataset.quiz);
+            const { data: qs } = await dbClient
+                .from('questions')
+                .select('*')
+                .eq('quiz_id', quizId)
+                .order('question_order', { ascending: true, nullsFirst: false });
+
+            if (!qs || qs.length === 0) {
+                showToast('This quiz has no questions yet.', 'error');
+                return;
+            }
+            liveQuestions = qs;
+            liveIndex = 0;
+            document.getElementById('livePinCode').textContent = liveQuiz.quiz_code || 'N/A';
+            document.getElementById('liveStage').classList.remove('hidden');
+            renderLiveQuestion();
+            loadLiveLeaderboard();
+        }
+
+        function renderLiveQuestion() {
+            const q = liveQuestions[liveIndex];
+            document.getElementById('liveQProgress').textContent = `Question ${liveIndex + 1} / ${liveQuestions.length}`;
+            document.getElementById('liveQText').textContent = q.question_text;
+            const optsEl = document.getElementById('liveQOptions');
+            optsEl.innerHTML = '';
+            const items = [
+                ['A', q.option_a],
+                ['B', q.option_b],
+                ['C', q.option_c],
+                ['D', q.option_d]
+            ].filter(([, t]) => t);
+            items.forEach(([letter, text]) => {
+                const div = document.createElement('div');
+                div.className = 'live-opt';
+                div.textContent = `${letter}. ${text}`;
+                optsEl.appendChild(div);
+            });
+        }
+
+        async function loadLiveLeaderboard() {
+            if (!liveQuiz) return;
+            const container = document.getElementById('liveLeaderboard');
+            const { data: attempts } = await dbClient
+                .from('quiz_attempts')
+                .select('score, total_marks, percentage, submitted_at, profiles (name)')
+                .eq('quiz_id', liveQuiz.id)
+                .eq('status', 'completed');
+
+            if (!attempts || attempts.length === 0) {
+                container.innerHTML = '<p>Waiting for participants to complete the quiz...</p>';
+                return;
+            }
+            attempts.sort((a, b) => (b.percentage || 0) - (a.percentage || 0));
+            let html = '<div class="table-responsive"><table><thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>%</th></tr></thead><tbody>';
+            attempts.slice(0, 10).forEach((a, i) => {
+                html += `<tr><td>#${i + 1}</td><td>${escapeHtml(a.profiles?.name || 'Student')}</td><td>${a.score}/${a.total_marks}</td><td>${a.percentage}%</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

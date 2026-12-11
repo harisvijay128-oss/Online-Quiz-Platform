@@ -17,15 +17,26 @@
     <main class="container">
         <div id="resultCard" class="result-card">
             <h2>Quiz Completed!</h2>
+            <div id="passFailBadge" class="pass-fail-badge"></div>
+            <p id="resultMessage" class="result-message"></p>
             <div id="resultSummary"></div>
+            <div id="certificateSection"></div>
+            <div id="leaderboardSection"></div>
             <div id="resultDetails"></div>
+            <button type="button" id="printScorecardBtn" class="btn btn-secondary no-print" onclick="window.print()" style="margin-right:0.5rem;">Print / Save PDF</button>
             <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
         </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/result.js"></script>
 </body>

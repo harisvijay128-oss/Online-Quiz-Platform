@@ -1,65 +1,143 @@
 .admin-layout {
     display: flex;
     min-height: 100vh;
+    background: var(--bg);
 }
 .admin-sidebar {
-    width: 220px;
-    background: #2d3748;
-    color: #cbd5e0;
+    width: 240px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
     padding: 1.5rem 1rem;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 .sidebar-brand {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: #fff;
-    margin-bottom: 2rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #4a5568;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+    padding: 0 0.5rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
 }
 .sidebar-nav a {
     display: block;
-    padding: 0.6rem 0.8rem;
-    border-radius: 6px;
-    color: #cbd5e0;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    color: var(--sidebar-text);
+    font-size: 0.93rem;
+    font-weight: 500;
     text-decoration: none;
-    margin-bottom: 0.2rem;
+    transition: background var(--transition), color var(--transition);
 }
-.sidebar-nav a:hover, .sidebar-nav a.active {
-    background: #4a5568;
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
     color: #fff;
+    text-decoration: none;
+}
+.sidebar-nav a.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
 }
 .admin-content {
     flex: 1;
-    padding: 1.5rem 2rem;
-    background: #f7fafc;
+    padding: 2rem 2.25rem 4rem;
+    background: var(--bg);
+    min-width: 0;
 }
 .admin-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
     flex-wrap: wrap;
 }
 .admin-header h1 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
 }
 .admin-tables {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+.admin-tables section h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    color: var(--text);
+}
+.analytics-section {
+    margin: 1.5rem 0;
+    background: var(--surface);
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+.analytics-section h3 {
+    margin-bottom: 0.9rem;
+    font-size: 1rem;
+}
+.analytics-bar-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 165px;
+    gap: 0.9rem;
+    align-items: center;
+    margin: 0.7rem 0;
+    font-size: 0.9rem;
+}
+.analytics-bar-track {
+    height: 12px;
+    background: var(--surface-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.analytics-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+@media (max-width: 1024px) {
+    .admin-sidebar { width: 205px; padding: 1.25rem 0.85rem; }
+    .admin-content { padding: 1.5rem 1.5rem 4rem; }
+    .admin-tables { grid-template-columns: 1fr; }
+    .analytics-bar-row { grid-template-columns: 160px 1fr 140px; }
 }
 @media (max-width: 768px) {
+    .admin-layout { flex-direction: column; }
     .admin-sidebar {
         width: 100%;
-        height: auto;
-        position: relative;
+        padding: 0.9rem 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 90;
     }
-    .admin-layout {
-        flex-direction: column;
+    .sidebar-brand { margin-bottom: 0.6rem; padding-bottom: 0.5rem; font-size: 1.05rem; }
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+        padding-bottom: 0.2rem;
     }
-    .admin-tables {
-        grid-template-columns: 1fr;
+    .sidebar-nav a {
+        white-space: nowrap;
+        padding: 0.42rem 0.8rem;
+        font-size: 0.84rem;
     }
+    .admin-content { padding: 1.25rem 1rem 4.5rem; }
+    .admin-header h1 { font-size: 1.35rem; }
+    .analytics-bar-row { grid-template-columns: 1fr; gap: 0.35rem; }
 }

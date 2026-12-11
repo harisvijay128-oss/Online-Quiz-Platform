@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Students</title>
+    <title>Users & Performance Analysis</title>
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/admin.css" />
 </head>
@@ -15,24 +15,61 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="quizzes.html">Quizzes</a>
                 <a href="questions.html">Questions</a>
+                <a href="live-host.html">Live Host</a>
                 <a href="students.html" class="active">Students</a>
                 <a href="results.html">Results</a>
+                <a href="profile.html">Profile</a>
                 <a href="#" id="adminLogout">Logout</a>
             </nav>
         </aside>
         <main class="admin-content">
             <header class="admin-header">
-                <h1>Registered Students</h1>
+                <h1>Users &amp; Performance (College / Course Wise)</h1>
+                <div class="filters">
+                    <select id="filterUserRole" class="filter-select">
+                        <option value="student">Students</option>
+                        <option value="admin">Staff</option>
+                        <option value="all">All Users</option>
+                    </select>
+                    <select id="filterInstitution" class="filter-select">
+                        <option value="">All Colleges / Schools</option>
+                    </select>
+                    <select id="filterCourse" class="filter-select">
+                        <option value="">All Courses / Classes</option>
+                    </select>
+                    <input type="text" id="searchStudentInput" placeholder="Search name, roll no, email..." />
+                </div>
             </header>
+
+            <!-- College & Course-wise Performance Summary -->
+            <section class="analytics-section">
+                <h3>College &amp; Course-Wise Performance Analysis</h3>
+                <div id="cohortAnalytics"><p>Loading analysis...</p></div>
+            </section>
+
             <div id="studentListContainer">
-                <p>Loading students...</p>
+                <p>Loading users...</p>
+            </div>
+
+            <div id="studentProfileModal" style="display:none;" class="modal">
+                <div class="modal-content wide">
+                    <span class="close-modal">&times;</span>
+                    <h2>Performance Profile</h2>
+                    <div id="studentProfileContent"></div>
+                </div>
             </div>
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
 </body>

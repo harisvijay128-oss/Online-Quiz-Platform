@@ -15,8 +15,10 @@
                 <a href="dashboard.html">Dashboard</a>
                 <a href="quizzes.html">Quizzes</a>
                 <a href="questions.html">Questions</a>
+                <a href="live-host.html">Live Host</a>
                 <a href="students.html">Students</a>
                 <a href="results.html" class="active">Results</a>
+                <a href="profile.html">Profile</a>
                 <a href="#" id="adminLogout">Logout</a>
             </nav>
         </aside>
@@ -27,6 +29,7 @@
                     <select id="filterQuiz" class="filter-select"><option value="">All Quizzes</option></select>
                     <input type="text" id="filterStudent" placeholder="Search student..." />
                     <button id="applyFiltersBtn" class="btn btn-sm btn-primary">Apply</button>
+                    <button id="exportCsvBtn" class="btn btn-sm btn-success">Export CSV</button>
                 </div>
             </header>
             <div id="attemptsListContainer">
@@ -42,10 +45,16 @@
             </div>
         </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/local-backend.js"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="../js/firebase-backend.js"></script>
+    <script src="../js/ajax.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/session.js"></script>
+    <script src="../js/db.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
 </body>
